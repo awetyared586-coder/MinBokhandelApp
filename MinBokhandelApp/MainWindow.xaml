@@ -1,0 +1,96 @@
+﻿<Window x:Class="MinBokhandelApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MinBokhandelApp"
+        mc:Ignorable="d"
+        Title="Min Bokhandel"
+        Height="700"
+        Width="1100"
+        MinHeight="600"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+
+    <Grid.RowDefinitions>
+        <RowDefinition Height="75"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="220"/>
+        <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Background="DarkBlue"
+                Padding="20">
+
+        <TextBlock Text="MIN BOKHANDEL"
+                  Foreground="White"
+                  FontSize="24"
+                  FontWeight="Bold"
+                  VerticalAlignment="Center"/>
+        </Border>
+
+        <Border Grid.Row="1"
+        Grid.Column="0"
+        Background="White"
+        Padding="15">
+
+
+            <Expander Header="Meny"
+                  IsExpanded="False">
+
+            <StackPanel>
+
+                <Button Content="Översikt" Margin="5"/>
+                <Button Content="Lager och butiker" Margin="5"/>
+                <Button Content="Böcker" Margin="5"/>
+                <Button Content="Författare" Margin="5"/>
+                <Button Content="Kunder" Margin="5"/>
+                <Button Content="Ordrar och betalningar" Margin="5"/>
+                <Button Content="Leverantörer" Margin="5"/>
+                <Button Content="Rapporter" Margin="5"/>
+
+            </StackPanel>
+
+        </Expander>
+        
+        
+        </Border>
+
+        <Grid Grid.Row="1"
+              Grid.Column="1"
+              Margin="25">
+
+            <StackPanel>
+
+                <TextBlock Text="Välkommen till Min Bokhandel"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="DarkBlue"/>
+
+                <TextBlock Text="Få en överblick över bokhandeln och hantera dess information på ett enkelt sätt."
+                           FontSize="15"
+                           Foreground="Gray"
+                           Margin="0,10,0,0"/>
+
+                <Border Background="White"
+                        Padding="20"
+                        Margin="0,25,0,0"
+                        CornerRadius="8">
+
+                    <TextBlock Text="Bokhandelsadministration"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</Window>
