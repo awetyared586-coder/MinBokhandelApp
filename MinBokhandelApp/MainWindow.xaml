@@ -13,22 +13,22 @@
         WindowStartupLocation="CenterScreen">
     <Grid>
 
-    <Grid.RowDefinitions>
-        <RowDefinition Height="75"/>
-        <RowDefinition Height="*"/>
-    </Grid.RowDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="220"/>
-        <ColumnDefinition Width="*"/>
-    </Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
         <Border Grid.Row="0"
                 Grid.ColumnSpan="2"
                 Background="DarkBlue"
                 Padding="20">
 
-        <TextBlock Text="MIN BOKHANDEL"
+            <TextBlock Text="MIN BOKHANDEL"
                   Foreground="White"
                   FontSize="24"
                   FontWeight="Bold"
@@ -44,53 +44,28 @@
             <Expander Header="Meny"
                   IsExpanded="False">
 
-            <StackPanel>
+                <StackPanel>
 
-                <Button Content="Översikt" Margin="5"/>
-                <Button Content="Lager och butiker" Margin="5"/>
-                <Button Content="Böcker" Margin="5"/>
-                <Button Content="Författare" Margin="5"/>
-                <Button Content="Kunder" Margin="5"/>
-                <Button Content="Ordrar och betalningar" Margin="5"/>
-                <Button Content="Leverantörer" Margin="5"/>
-                <Button Content="Rapporter" Margin="5"/>
+                    <Button Content="Översikt" Margin="5"/>
+                    <Button Content="Lager och butiker" Margin="5"/>
+                    <Button Content="Böcker" Margin="5" Click="BockerButton_Click"/>
+                    <Button Content="Författare" Margin="5"/>
+                    <Button Content="Kunder" Margin="5"/>
+                    <Button Content="Ordrar och betalningar" Margin="5"/>
+                    <Button Content="Leverantörer" Margin="5"/>
+                    <Button Content="Rapporter" Margin="5"/>
 
-            </StackPanel>
+                </StackPanel>
 
-        </Expander>
-        
-        
+            </Expander>
+
+
         </Border>
 
-        <Grid Grid.Row="1"
-              Grid.Column="1"
-              Margin="25">
-
-            <StackPanel>
-
-                <TextBlock Text="Välkommen till Min Bokhandel"
-                           FontSize="28"
-                           FontWeight="Bold"
-                           Foreground="DarkBlue"/>
-
-                <TextBlock Text="Få en överblick över bokhandeln och hantera dess information på ett enkelt sätt."
-                           FontSize="15"
-                           Foreground="Gray"
-                           Margin="0,10,0,0"/>
-
-                <Border Background="White"
-                        Padding="20"
-                        Margin="0,25,0,0"
-                        CornerRadius="8">
-
-                    <TextBlock Text="Bokhandelsadministration"
-                               FontSize="20"
-                               FontWeight="SemiBold"/>
-
-                </Border>
-
-            </StackPanel>
-
-        </Grid>
+        <Frame x:Name="MainFrame"
+       Grid.Row="1"
+       Grid.Column="1"
+       Margin="25"
+       NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

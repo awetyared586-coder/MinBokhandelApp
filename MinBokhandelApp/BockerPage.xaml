@@ -1,0 +1,35 @@
+﻿<Page x:Class="MinBokhandelApp.BockerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Böcker">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Böcker"
+               FontSize="28"
+               FontWeight="Bold"
+               Foreground="DarkBlue"
+               Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="BooksDataGrid"
+              Grid.Row="1"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn13}"/>
+                <DataGridTextColumn Header="Titel" Binding="{Binding Titel}"/>
+                <DataGridTextColumn Header="Författare" Binding="{Binding FörfattareNamn}"/>
+                <DataGridTextColumn Header="Språk" Binding="{Binding Språk}"/>
+                <DataGridTextColumn Header="Pris"  Binding="{Binding Pris}"/>
+                <DataGridTextColumn Header="Utgivningsdatum" Binding="{Binding Utgivningsdatum}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+
+</Page>
