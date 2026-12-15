@@ -14,6 +14,8 @@ public class BokRad
 
     public decimal Pris { get; set; }
 
+    public int? AntalSidor { get; set; }
+
     public DateOnly Utgivningsdatum { get; set; }
 
     public string FörfattareNamn { get; set; } = "";
