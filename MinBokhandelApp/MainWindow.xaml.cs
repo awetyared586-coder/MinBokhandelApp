@@ -14,5 +14,10 @@ namespace MinBokhandelApp
         {
             MainFrame.Navigate(new BockerPage());
         }
+    
+    private void ForfattareButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ForfattarePage());
+        }
     }
 }

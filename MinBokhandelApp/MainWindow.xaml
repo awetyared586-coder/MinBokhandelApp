@@ -49,7 +49,7 @@
                     <Button Content="Översikt" Margin="5"/>
                     <Button Content="Lager och butiker" Margin="5"/>
                     <Button Content="Böcker" Margin="5" Click="BockerButton_Click"/>
-                    <Button Content="Författare" Margin="5"/>
+                    <Button Content="Författare" Margin="5" Click="ForfattareButton_Click" />
                     <Button Content="Kunder" Margin="5"/>
                     <Button Content="Ordrar och betalningar" Margin="5"/>
                     <Button Content="Leverantörer" Margin="5"/>

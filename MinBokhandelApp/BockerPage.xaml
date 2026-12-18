@@ -20,26 +20,32 @@
                    Foreground="DarkBlue"
                    Margin="0,0,0,15"/>
 
-        <StackPanel Grid.Row="0"
+        <WrapPanel Grid.Row="0"
                     Grid.Column="1"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
+                   VerticalAlignment="Top"
                     Margin="0,0,0,15">
 
             <Button x:Name="AddBookButton"
                     Content="+ Lägg till bok"
-                    Margin="0,0,10,0"
+                    Margin="0,0,10,5"
                     Click="AddBookButton_Click"/>
 
-            <Button x:Name="AddAuthorButton"
-                    Content="+ Lägg till författare"
-                    Click="AddAuthorButton_Click"/>
 
-        </StackPanel>
+            <Button x:Name="EditBookButton"
+                    Content="Redigera bok"
+                    Margin="0,0,10,5"
+                    Click="EditBookButton_Click"/>
 
-        <DataGrid SelectionMode="Single"
-                  SelectionUnit="FullRow"
-                  x:Name="BooksDataGrid"
+            <Button x:Name="DeleteBookButton"
+                    Content="Ta bort bok"
+                    Margin="0,0,0,5"
+                    Click="DeleteBookButton_Click"/>
+
+        </WrapPanel>
+
+        <DataGrid x:Name="BooksDataGrid"
                   Grid.Row="1"
                   Grid.Column="0"
                   Margin="0,0,15,0"
@@ -62,18 +68,18 @@
                       Margin="15,0,0,0"
                       VerticalScrollBarVisibility="Auto">
 
-            <StackPanel x:Name="AddBookPanel" >
-                
-                
+            <StackPanel x:Name="AddBookPanel"
+                        Visibility="Collapsed">
+
+
                 <TextBlock Text="Lägg till ny bok"
                            FontSize="20"
                            FontWeight="Bold"
                            Foreground="DarkBlue"
                            Margin="0,0,0,15"/>
 
-                                                    
-                <TextBlock Text="ISBN13"/>
 
+                <TextBlock Text="ISBN13"/>
                 <TextBox x:Name="IsbnTextBox" Margin="0,5,0,10"/>
 
                 <TextBlock Text="Titel"/>
@@ -106,11 +112,11 @@
 
                 <TextBlock Text="Utgivningsdatum"/>
                 <DatePicker x:Name="UtgivningsdatumPicker" Margin="0,5,0,10"/>
-                
+
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             Margin="0,10,0,0">
-                    
+
                     <Button Content="Spara bok"                             
                             Width="110" Margin="0,10,0,0"                           
                             Click="SaveBookButton_Click"/>
@@ -125,44 +131,69 @@
 
             </StackPanel>
         </ScrollViewer>
-        <StackPanel x:Name="AddAuthorPanel"
+        <ScrollViewer Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="15,0,0,0"
+                    VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="EditBookPanel"
                     Grid.Row="1"
                     Grid.Column="1"
                     Margin="10"
                     Visibility="Collapsed">
-            <TextBlock Text="Lägg till ny författare"
+
+                <TextBlock Text="Redigera bok"
                        FontSize="20"
                        FontWeight="Bold"
                        Foreground="DarkBlue"
                        Margin="0,0,0,15"/>
-            
-            <TextBlock Text="Förnamn"/>
-            <TextBox x:Name="AuthorFirstNameTextBox"
-                     Margin="0,5,0,10"/>
+                <TextBlock Text="ISBN13"/>
+                <TextBox x:Name="EditIsbnTextBox" Margin="0,5,0,10" IsReadOnly="True"/>
 
-            <TextBlock Text="Efternamn"/>
-            <TextBox x:Name="AuthorLastNameTextBox"
-                     Margin="0,5,0,10"/>
+                <TextBlock Text="Titel"/>
+                <TextBox x:Name="EditTitelTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Födelsedatum"/>
-            <DatePicker x:Name="AuthorBirthDatePicker"
-                Margin="0,5,0,10"/>
+                <TextBlock Text="Språk"/>
+                <TextBox x:Name="EditSprakTextBox" Margin="0,5,0,10"/>
 
-            <StackPanel Orientation="Horizontal"
+                <TextBlock Text="Välj författare"/>
+                <ListBox x:Name="EditAuthorsListBox"
+                     SelectionMode="Extended"
+                     Height="100"
+                     Margin="0,5,0,10">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                            <Run Text="{Binding Förnamn}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding Efternamn}"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Text="Sidantal"/>
+                <TextBox x:Name="EditSidantalTextBox" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Pris"/>
+                <TextBox x:Name="EditPrisTextBox" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Utgivningsdatum"/>
+                <DatePicker x:Name="EditUtgivningsdatumPicker" Margin="0,5,0,10"/>
+
+                <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Right"
                         Margin="0,10,0,0">
-
-                <Button Content="Spara författare"
+                    <Button Content="Spara ändringar"
                         Width="130"
                         Margin="0,10,5,0"
-                        Click="SaveAuthorButton_Click"/>
+                        Click="SaveEditedBookButton_Click"/>
 
-                <Button Content="Avbryt"
+                    <Button Content="Avbryt"
                         Width="100"
-                        Margin="0,10,0,0"/>
+                        Margin="0,10,0,0"
+                        Click="CancelEditBookButton_Click"/>
+                </StackPanel>
+
             </StackPanel>
-
-        </StackPanel>
+        </ScrollViewer>
     </Grid>
-
 </Page>
