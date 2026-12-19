@@ -19,102 +19,98 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Författare"
-               Grid.ColumnSpan="2"
-               FontSize="28"
-               FontWeight="Bold"
-               Foreground="DarkBlue"
-               Margin="0,0,0,15"/>
+                   Grid.ColumnSpan="2"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="DarkBlue"
+                   Margin="0,0,0,15"/>
 
         <WrapPanel Grid.Row="0"
-               Grid.Column="1"
-               HorizontalAlignment="Right"
-               VerticalAlignment="Top"
-               Margin="0,0,0,15">
+                   Grid.Column="1"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Top"
+                   Margin="0,0,0,15">
 
             <Button Content="+ Lägg till författare"
-                Margin="0,0,10,5"
-                Click="AddAuthorButton_Click"/>
+                    Margin="0,0,10,5"
+                    Click="AddAuthorButton_Click"/>
 
             <Button Content="Redigera författare"
-                Margin="0,0,10,5"
-                Click="EditAuthorButton_Click"/>
+                    Margin="0,0,10,5"
+                    Click="EditAuthorButton_Click"/>
             
             <Button Content="Ta bort författare"
-        Margin="0,0,10,5"
-        Click="DeleteAuthorButton_Click"/>
+                    Margin="0,0,10,5"
+                    Click="DeleteAuthorButton_Click"/>
         </WrapPanel>
 
         <DataGrid x:Name="ForfattareDataGrid"
-              Grid.Row="1"
-              Grid.Column="0"
-              Margin="0,0,15,0"
-              AutoGenerateColumns="True"
-              IsReadOnly="True"
-              CanUserAddRows="False"/>
+                  Grid.Row="1"
+                  Grid.Column="0"
+                  Margin="0,0,15,0"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"/>
 
         <StackPanel x:Name="AddAuthorPanel"
-                Grid.Row="1"
-                Grid.Column="1"
-                Margin="10"
-                Visibility="Collapsed">
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="10"
+                    Visibility="Collapsed">
 
             <TextBlock Text="Lägg till ny författare"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Foreground="DarkBlue"
-                   Margin="0,0,0,15"/>
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="DarkBlue"
+                       Margin="0,0,0,15"/>
 
             <TextBlock Text="Förnamn"/>
             <TextBox x:Name="AuthorFirstNameTextBox"
-                 Margin="0,5,0,10"/>
+                     Margin="0,5,0,10"/>
 
             <TextBlock Text="Efternamn"/>
             <TextBox x:Name="AuthorLastNameTextBox"
-                 Margin="0,5,0,10"/>
+                     Margin="0,5,0,10"/>
 
             <TextBlock Text="Födelsedatum"/>
             <DatePicker x:Name="AuthorBirthDatePicker"
-                    Margin="0,5,0,10"/>
+                        Margin="0,5,0,10"/>
 
             <Button Content="Spara författare"
-                Width="130"
-                HorizontalAlignment="Right"
-                Click="SaveAuthorButton_Click"/>
+                    Width="130"
+                    HorizontalAlignment="Right"
+                    Click="SaveAuthorButton_Click"/>
         </StackPanel>
 
         <StackPanel x:Name="EditAuthorPanel"
-                Grid.Row="1"
-                Grid.Column="1"
-                Margin="10"
-                Visibility="Collapsed">
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="10"
+                    Visibility="Collapsed">
 
             <TextBlock Text="Redigera författare"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Foreground="DarkBlue"
-                   Margin="0,0,0,15"/>
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="DarkBlue"
+                       Margin="0,0,0,15"/>
             
-
             <TextBlock Text="Välj författare"/>
             <ComboBox x:Name="EditAuthorComboBox"
-                  DisplayMemberPath="Efternamn"
-                  SelectionChanged="EditAuthorComboBox_SelectionChanged"
-                  Margin="0,5,0,10"/>
+                      DisplayMemberPath="Efternamn"
+                      SelectionChanged="EditAuthorComboBox_SelectionChanged"
+                      Margin="0,5,0,10"/>
 
             <TextBlock Text="Förnamn"/>
             <TextBox x:Name="EditAuthorFirstNameTextBox"
                      Margin="0,5,0,10"/>
 
-
-
-
             <TextBlock Text="Efternamn"/>
             <TextBox x:Name="EditAuthorLastNameTextBox"
-                 Margin="0,5,0,10"/>
+                     Margin="0,5,0,10"/>
 
             <TextBlock Text="Födelsedatum"/>
             <DatePicker x:Name="EditAuthorBirthDatePicker"
-                    Margin="0,5,0,10"/>
+                        Margin="0,5,0,10"/>
             <Button Content="Spara ändringar"
                     Width="140"
                     Click="SaveEditedAuthorButton_Click"/>

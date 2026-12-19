@@ -1,0 +1,90 @@
+﻿<Page x:Class="MinBokhandelApp.LagerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MinBokhandelApp"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="LagerPage">
+
+
+    <Grid Margin="25">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Lager och butiker"
+                   Grid.ColumnSpan="2"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="DarkBlue"
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="0,0,15,0">
+
+            <TextBlock Text="Välj butik"
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+
+            <ComboBox x:Name="ButikComboBox"
+                      DisplayMemberPath="Namn"
+                      Height="30"
+                      Margin="0,0,0,15"
+                      SelectionChanged="ButikComboBox_SelectionChanged"/>
+
+            <DataGrid x:Name="LagerDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}"/>
+                    <DataGridTextColumn Header="Boktitel" Binding="{Binding IsbnNavigation.Titel}"/>
+                    <DataGridTextColumn Header="Antal" Binding="{Binding Antal}"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="15,0,0,0">
+
+            <TextBlock Text="Hantera lager"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="DarkBlue"
+                       Margin="0,0,0,15"/>
+
+            <TextBlock Text="Välj bok"/>
+            <ComboBox x:Name="BokComboBox"
+                      DisplayMemberPath="Titel"
+                      Margin="0,5,0,10"/>
+
+            <TextBlock Text="Antal"/>
+            <TextBox x:Name="AntalTextBox"
+                     Margin="0,5,0,10"/>
+
+            <Button x:Name="AddToStockButton"
+                    Content="Lägg till i lager"
+                    Margin="0,10,0,5"
+                    Click="AddToStockButton_Click"/>
+
+            <Button x:Name="RemoveFromStockButton"
+                    Content="Ta bort från lager"
+                    Margin="0,5,0,5"
+                    Click="RemoveFromStockButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
