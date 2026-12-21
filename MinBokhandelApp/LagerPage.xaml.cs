@@ -54,7 +54,7 @@ namespace MinBokhandelApp
                 .OrderBy(book => book.Titel)
                 .ToListAsync();
         }
-        private bool TryGetStockSelection(out Butiker selectedStore, out Böcker selectedBook, out int amount)
+        private bool TryGetStockSelection(out Butiker? selectedStore, out Böcker? selectedBook, out int amount)
         {
             selectedStore = ButikComboBox.SelectedItem as Butiker;
             selectedBook = BokComboBox.SelectedItem as Böcker;
@@ -76,8 +76,7 @@ namespace MinBokhandelApp
 
             await using var context = MinBokhandelContextFactory.Create();
 
-            var stock = await context.LagerSaldos.FindAsync(selectedStore.Id, selectedBook.Isbn13);
-
+            var stock = await context.LagerSaldos.FindAsync(selectedStore!.Id, selectedBook!.Isbn13);
             if (stock == null)
             {
                 context.LagerSaldos.Add(new LagerSaldo
@@ -109,8 +108,8 @@ namespace MinBokhandelApp
             }
 
             await using var context = MinBokhandelContextFactory.Create();
-            
-            var stock = await context.LagerSaldos.FindAsync(selectedStore.Id, selectedBook.Isbn13);
+
+            var stock = await context.LagerSaldos.FindAsync(selectedStore!.Id, selectedBook!.Isbn13);
 
             if (stock == null || stock.Antal < amount)
             {

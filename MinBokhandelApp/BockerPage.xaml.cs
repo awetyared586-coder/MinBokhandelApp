@@ -24,7 +24,7 @@ public partial class BockerPage : Page
         if (BooksDataGrid.SelectedItem is not BokRad valdBok)
             return;
 
-        using var context = MinBokhandelContextFactory.Create();
+        await using var context = MinBokhandelContextFactory.Create();
 
         var valdBokFranDatabas = await context.Böckers
             .Include(b => b.Författares)
@@ -63,7 +63,7 @@ public partial class BockerPage : Page
 
     private async Task LoadBooksAsync()
     {
-        using var context = MinBokhandelContextFactory.Create();
+        await using var context = MinBokhandelContextFactory.Create();
 
         var books = await context.Böckers
             .Include(b => b.Författares)
@@ -122,8 +122,7 @@ public partial class BockerPage : Page
 
         try
         {
-            using var context = MinBokhandelContextFactory.Create();
-
+            await using var context = MinBokhandelContextFactory.Create();
             var bok = await context.Böckers
                   .Include(b => b.Författares)
                   .FirstOrDefaultAsync(b => b.Isbn13 == valdBok.Isbn13);
@@ -195,7 +194,7 @@ public partial class BockerPage : Page
         }
         try
         {
-            using var context = MinBokhandelContextFactory.Create();
+            await using var context = MinBokhandelContextFactory.Create();
 
             var bok = await context.Böckers
                 .Include(b => b.Författares)
@@ -268,6 +267,7 @@ public partial class BockerPage : Page
         {
             System.Windows.MessageBox.Show("Ange ett giltigt pris, till exempel 199,50.");
             return;
+
         }
         if (UtgivningsdatumPicker.SelectedDate == null)
         {
@@ -281,7 +281,7 @@ public partial class BockerPage : Page
         }
         try
         {
-            using var context = MinBokhandelContextFactory.Create();
+            await using var context = MinBokhandelContextFactory.Create();
             bool isbnFinns = await context.Böckers
                         .AnyAsync(b => b.Isbn13 == IsbnTextBox.Text.Trim());
             
@@ -316,15 +316,13 @@ public partial class BockerPage : Page
             System.Windows.MessageBox.Show("Boken har sparats!");
             await LoadBooksAsync();
         }
-        
-
+    
         catch (Exception ex)
 
         {
             System.Windows.MessageBox.Show("Ett fel uppstod: " + ex.Message);
             return;
         }          
-
     }
 }
 

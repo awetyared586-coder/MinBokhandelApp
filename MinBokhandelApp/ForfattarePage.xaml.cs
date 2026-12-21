@@ -51,14 +51,14 @@ public partial class ForfattarePage : Page
 
         try
         {
-            using var context = MinBokhandelContextFactory.Create();
-
+            await using var context = MinBokhandelContextFactory.Create();
             var nyForfattare = new Författare
             {
                 Förnamn = AuthorFirstNameTextBox.Text.Trim(),
                 Efternamn = AuthorLastNameTextBox.Text.Trim(),
                 Födelsedatum = DateOnly.FromDateTime(
-                    AuthorBirthDatePicker.SelectedDate.Value)
+                     AuthorBirthDatePicker.SelectedDate!.Value)
+
             };
 
             context.Författares.Add(nyForfattare);
@@ -77,8 +77,7 @@ public partial class ForfattarePage : Page
     }
     private async Task LoadAuthorsAsync()
     {
-        using var context = MinBokhandelContextFactory.Create();
-
+        await using var context = MinBokhandelContextFactory.Create();
         var forfattare = await context.Författares
             .OrderBy(f => f.Efternamn)
             .ThenBy(f => f.Förnamn)
@@ -100,8 +99,7 @@ public partial class ForfattarePage : Page
 
         try
         {
-            using var context = MinBokhandelContextFactory.Create();
-
+            await using var context = MinBokhandelContextFactory.Create();
             var forfattare = await context.Författares
                 .FirstOrDefaultAsync(f => f.Id == valdForfattare.Id);
 
@@ -114,7 +112,8 @@ public partial class ForfattarePage : Page
             forfattare.Förnamn = EditAuthorFirstNameTextBox.Text.Trim();
             forfattare.Efternamn = EditAuthorLastNameTextBox.Text.Trim();
             forfattare.Födelsedatum = DateOnly.FromDateTime(
-                EditAuthorBirthDatePicker.SelectedDate.Value);
+                EditAuthorBirthDatePicker.SelectedDate!.Value);
+
 
             await context.SaveChangesAsync();
 
@@ -144,8 +143,7 @@ public partial class ForfattarePage : Page
 
         if (svar != MessageBoxResult.Yes) return;
 
-        using var context = MinBokhandelContextFactory.Create();
-
+        await using var context = MinBokhandelContextFactory.Create();
         var forfattare = await context.Författares
             .Include(f => f.Isbns)
             .FirstOrDefaultAsync(f => f.Id == vald.Id);
